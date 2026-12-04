@@ -1,0 +1,5 @@
+import type { Metadata } from 'next'
+import { Faq } from '@/components/faq'
+import { CtaBand } from '@/components/site-sections'
+export const metadata: Metadata = { title: "Pertanyaan Umum | Palugada'inn", description: 'Jawaban sederhana tentang gadai, kredit, pinjaman, biaya, dan keamanan data.', openGraph: { title: "Pertanyaan Umum | Palugada'inn", description: 'Temukan jawaban tentang layanan Palugada\'inn.', type: 'website', locale: 'id_ID' } }
+export default function FaqPage() { return <main><section className="bg-secondary py-16 sm:py-20"><div className="section-wrap"><p className="section-label">PUSAT INFORMASI</p><h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Pertanyaan yang sering ditanyakan</h1><p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">Kenali hal-hal penting sebelum memilih layanan atau mengajukan pembiayaan.</p></div></section><section className="py-16 sm:py-20"><div className="section-wrap max-w-4xl"><Faq /></div></section><CtaBand title="Masih ada yang ingin ditanyakan?" /></main> }
