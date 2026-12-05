@@ -15,6 +15,23 @@ export default defineConfig({
         misi: z.array(z.string().min(1)).min(1),
       }),
     }),
+    layanan: defineCollection({
+      label: 'Halaman Layanan',
+      body: false,
+      titleField: 'judul',
+      schema: z.object({
+        judul: z.string().min(1),
+        lembaga: z.string().min(1),
+        headline: z.string().min(1),
+        manfaat: z.array(z.string().min(1)).min(1),
+        alasan: z.array(z.object({ judul: z.string().min(1), deskripsi: fields.textarea() })).min(1),
+        ajakan: fields.textarea(),
+        profil: z.array(z.string().min(1)).min(1),
+        judulJaminan: z.string().min(1),
+        jaminan: z.array(z.string().min(1)).min(1),
+        dokumen: z.array(z.string().min(1)).min(1),
+      }),
+    }),
     mitra: defineCollection({
       label: 'Mitra Kemitraan',
       body: false,
