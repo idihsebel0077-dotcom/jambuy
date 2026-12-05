@@ -1,7 +1,20 @@
 import type { Metadata } from 'next'
+import { PartnershipPage } from '@/components/partnership-page'
+import { cms } from '@/lib/cms'
 
-export const metadata: Metadata = { title: "Kemitraan | Palugada'inn" }
+export const metadata: Metadata = {
+  title: "Kemitraan | Palugada'inn",
+  description: "Kenali mitra Palugada'inn: BFI Finance, Adira Finance, dan Pegadaian, serta bagaimana kami mendampingi proses pengajuan Anda.",
+  openGraph: {
+    title: "Kemitraan | Palugada'inn",
+    description: 'Kenali mitra kami dan proses pendampingan solusi keuangan Anda.',
+    type: 'website',
+    locale: 'id_ID',
+  },
+}
 
-export default function KemitraanPage() {
-  return <main className="section-wrap min-h-[40vh] py-16"><h1 className="text-3xl font-extrabold tracking-tight">Kemitraan</h1></main>
+export default async function KemitraanPage() {
+  const entries = await cms.getEntries('mitra')
+  const partners = entries.sort((a, b) => a.data.urutan - b.data.urutan).map(({ data }) => data)
+  return <PartnershipPage partners={partners} />
 }

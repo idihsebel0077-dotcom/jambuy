@@ -15,6 +15,17 @@ export default defineConfig({
         misi: z.array(z.string().min(1)).min(1),
       }),
     }),
+    mitra: defineCollection({
+      label: 'Mitra Kemitraan',
+      body: false,
+      titleField: 'nama',
+      schema: z.object({
+        nama: z.string().min(1),
+        urutan: z.number().int().min(1),
+        logo: fields.image(),
+        deskripsi: fields.textarea(),
+      }),
+    }),
     produk: defineCollection({
       label: 'Produk Pembiayaan',
       body: false,
