@@ -25,7 +25,7 @@ export function SiteHeader() {
       </div>
       <div className="bg-primary text-primary-foreground">
         <div className="section-wrap flex h-20 items-center justify-between gap-3">
-          <Link href="/" aria-label="Palugada'inn - beranda" onClick={close} className="logo-crop rounded-md bg-background"><Image src="/palugada-logo.webp" alt="Palugada'inn" width={250} height={250} priority /></Link>
+          <Link href="/" aria-label="Palugada'inn - beranda" onClick={close} className="logo-crop"><Image src="/palugada-logo-new.svg" alt="Palugada'inn" width={250} height={250} priority /></Link>
           <nav aria-label="Navigasi utama" className="hidden items-center gap-6 text-sm font-bold md:flex lg:gap-9">
             <div className="relative" onKeyDown={(event) => { if (event.key === 'Escape') setServicesOpen(false) }}>
               <button type="button" onClick={() => setServicesOpen(!servicesOpen)} aria-expanded={servicesOpen} aria-controls="desktop-services" className="flex min-h-12 items-center gap-2">Layanan <ChevronDown size={16} aria-hidden="true" /></button>

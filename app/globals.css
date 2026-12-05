@@ -50,9 +50,9 @@
   button, a, input, select { @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary; }
 }
 .logo-crop { position: relative; display: block; width: 188px; height: 52px; overflow: hidden; flex: none; }
-.logo-crop img { position: absolute; width: 250px; max-width: none; height: 250px; left: -32px; top: -99px; }
+.logo-crop img { position: absolute; width: 250px; max-width: none; height: 250px; left: -32px; top: -99px; filter: brightness(0) invert(1); }
 .section-wrap { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
 .section-label { color: #3b7660; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .bottom-tab { display: flex; flex: 1; min-height: 64px; align-items: center; justify-content: center; flex-direction: column; gap: 4px; color: var(--foreground); font-size: 10px; font-weight: 700; }
 .social-placeholder { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / .3); border-radius: 9999px; }
-@media (max-width: 640px) { .logo-crop { width: 145px; height: 44px; } .logo-crop img { width: 200px; height: 200px; left: -26px; top: -79px; } }
+@media (max-width: 640px) { .logo-crop { width: 160px; height: 44px; } .logo-crop img { width: 200px; height: 200px; left: -26px; top: -79px; } }
