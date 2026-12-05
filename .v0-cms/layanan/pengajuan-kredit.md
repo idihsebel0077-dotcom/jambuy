@@ -1,30 +1,33 @@
 ---
 judul: Pengajuan Kredit
 lembaga: Adira Finance
-headline: Mau Kredit Kendaraan atau Barang Elektronik?
+headline: Kredit Kendaraan atau Elektronik,
+headlineTebal: Satu Pintu Saja
+gambarHero: /layanan/kredit-hero.png
+altHero: Seseorang melihat pilihan pembiayaan kendaraan melalui ponsel di dealer.
 manfaat:
-  - Kredit motor dan mobil, baru maupun bekas
-  - Kredit elektronik, gadget, dan furnitur
+  - Motor dan mobil, baru maupun bekas
+  - Elektronik, gadget, dan furnitur
 alasan:
-  - judul: Bandingkan Dulu, Baru Ajukan
-    deskripsi: Kami bantu lihat opsi tenor dan simulasi kasar sebelum Anda mengajukan ke Adira Finance.
-  - judul: Bantu Cek Kelengkapan Dokumen
-    deskripsi: Minim bolak-balik karena berkas kurang.
-  - judul: Pendampingan Sampai Proses Selesai
-    deskripsi: Anda tidak sendirian menghadapi proses administrasi.
-ajakan: Punya rencana kredit motor, mobil, atau elektronik? Konsultasikan dulu sebelum mengajukan.
+  - judul: Tenor Fleksibel
+    deskripsi: Pembiayaan motor hingga 36 bulan, mobil hingga 72 bulan, tergantung jenis barang dan kebijakan lembaga.
+  - judul: Cakupan Luas
+    deskripsi: Pilihan pembiayaan kendaraan maupun elektronik, gadget, dan furnitur.
+  - judul: Proses via Aplikasi
+    deskripsi: Pengajuan dapat dipantau lewat aplikasi resmi Adira Finance, adiraku.
+ajakan: Rencanakan kredit Anda sebelum mengajukan.
 profil:
   - WNI, usia sesuai ketentuan lembaga
-  - Memiliki penghasilan tetap atau usaha berjalan
+  - Penghasilan tetap atau usaha berjalan
   - Domisili sesuai area layanan
 judulJaminan: Kebutuhan Pembiayaan
 jaminan:
   - 'Kendaraan: motor/mobil baru atau bekas'
-  - 'Elektronik, gadget, furnitur: nilai barang sesuai plafon'
+  - 'Elektronik, gadget, furnitur: nilai sesuai plafon'
   - Tenor dan nominal mengikuti kebijakan lembaga
 dokumen:
   - KTP
   - Kartu Keluarga
   - Bukti penghasilan
-  - Dokumen tambahan sesuai jenis pembiayaan (ditentukan lembaga)
+  - Dokumen tambahan sesuai jenis pembiayaan
 ---

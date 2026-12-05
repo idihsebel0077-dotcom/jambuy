@@ -1,26 +1,29 @@
 ---
 judul: Pinjaman Dana
 lembaga: Adira Finance
-headline: Butuh Dana Tunai dengan Jaminan Kendaraan?
+headline: Dana Tunai
+headlineTebal: Tanpa Kehilangan Kendaraan
+gambarHero: /layanan/dana-hero.png
+altHero: Pria memegang dokumen kendaraan di samping mobil.
 manfaat:
-  - Dana cair dengan jaminan BPKB
-  - Kendaraan tetap bisa dipakai sehari-hari
+  - Jaminan BPKB motor atau mobil
+  - Kendaraan tetap dipakai sehari-hari
 alasan:
-  - judul: Opsi yang Sesuai Kebutuhan Anda
-    deskripsi: Kami bantu arahkan ke pilihan pembiayaan dana jaminan yang paling cocok.
-  - judul: Jelaskan Risiko Secara Jujur
-    deskripsi: Termasuk konsekuensi bila terjadi keterlambatan pembayaran.
-  - judul: Transparan Soal Biaya
-    deskripsi: Tidak ada biaya tersembunyi dari kami.
-ajakan: Butuh dana cepat tanpa harus menjual kendaraan? Konsultasikan dulu.
+  - judul: Plafon Hingga Rp500 Juta
+    deskripsi: Untuk jaminan BPKB mobil, tergantung penilaian lembaga.
+  - judul: Tenor Panjang
+    deskripsi: Hingga 60 bulan, sesuai ketentuan lembaga.
+  - judul: Pencairan Mulai Rp3 Juta
+    deskripsi: Untuk jaminan BPKB motor, sesuai ketentuan lembaga.
+ajakan: Butuh dana cepat tanpa menjual kendaraan?
 profil:
   - WNI, usia sesuai ketentuan lembaga
-  - Memiliki penghasilan tetap atau usaha berjalan
+  - Penghasilan tetap atau usaha berjalan
   - Domisili sesuai area layanan
 judulJaminan: Profil Jaminan
 jaminan:
-  - BPKB kendaraan atas nama sendiri atau pasangan
-  - Kendaraan dalam kondisi baik, pajak aktif
+  - BPKB atas nama sendiri atau pasangan
+  - Kendaraan kondisi baik, pajak aktif
   - Nilai pencairan mengikuti penilaian lembaga
 dokumen:
   - KTP dan Kartu Keluarga
