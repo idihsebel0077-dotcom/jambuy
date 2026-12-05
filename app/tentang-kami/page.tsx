@@ -1,7 +1,42 @@
 import type { Metadata } from 'next'
-import { HeartHandshake, UserRound } from 'lucide-react'
-import { CtaBand, SectionHeading, Steps } from '@/components/site-sections'
-import { services } from '@/lib/site-data'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import { VisionMission } from '@/components/vision-mission'
+import { cms } from '@/lib/cms'
 
-export const metadata: Metadata = { title: "Tentang Kami | Palugada'inn", description: "Kenali Palugada'inn, layanan konsultasi dan perantara referral untuk pilihan dana, kredit, dan gadai di Jabodetabek.", openGraph: { title: "Tentang Kami | Palugada'inn", description: 'Kenali cara kerja dan transparansi Palugada\'inn.', type: 'website', locale: 'id_ID' } }
-export default function AboutPage() { return <main><section className="bg-secondary py-20"><div className="section-wrap max-w-4xl"><p className="section-label">TENTANG KAMI</p><h1 className="mt-5 text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Berawal dari percakapan, menuju pilihan yang lebih jelas.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">Palugada&apos;inn adalah layanan konsultasi dan perantara referral untuk kebutuhan dana, kredit, dan gadai di Jabodetabek. Kami bukan bank atau lembaga pemberi pinjaman.</p></div></section><section className="py-20"><div className="section-wrap grid items-center gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-16"><div className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-border bg-secondary text-muted-foreground"><UserRound size={52} strokeWidth={1.3} /><span className="text-sm font-bold">[FOTO]</span></div><div><SectionHeading label="CERITA KAMI" title="Mengenal sosok di balik Palugada'inn" /><p className="mt-5 text-base leading-7 text-muted-foreground">Halo, saya [NAMA], pendiri Palugada&apos;inn. Kami hadir untuk membantu masyarakat memahami pilihan keuangan dengan bahasa yang sederhana dan pendampingan yang ramah.</p><p className="mt-4 text-base leading-7 text-muted-foreground">Sebagai perantara referral, kami membantu menghubungkan Anda dengan lembaga terkait. Penilaian dan keputusan persetujuan tetap sepenuhnya ada pada lembaga.</p></div></div></section><Steps /><section className="py-20"><div className="section-wrap"><SectionHeading label="TRANSPARANSI" title="Status kemitraan & transparansi" text="Informasi status dan nomor registrasi perlu dilengkapi dan diverifikasi sebelum dipublikasikan sebagai kemitraan resmi." /><div className="mt-9 grid gap-5 md:grid-cols-3">{services.map(service => <div key={service.slug} className="rounded-2xl border border-border p-6"><HeartHandshake size={25} className="text-[#347457]" /><h3 className="mt-5 text-lg font-extrabold"><a href={service.lenderUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{service.lender}</a></h3><p className="mt-2 text-sm text-muted-foreground">Status: [status]</p><p className="mt-4 text-sm text-muted-foreground">ID mitra/registrasi: [ISI NOMOR ID]</p></div>)}</div><p className="mt-6 text-sm leading-6 text-muted-foreground">Kami dapat menerima komisi referral dari lembaga keuangan. Komisi tersebut tidak menambah biaya yang Anda bayar.</p><div className="mt-10 rounded-2xl bg-secondary p-7"><h2 className="text-xl font-extrabold">Cara Cek Legalitas Lembaga</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Hubungi Kontak OJK 157 atau kunjungi <a href="https://www.ojk.go.id/" target="_blank" rel="noopener noreferrer" className="font-bold text-foreground underline">ojk.go.id</a>.</p></div></div></section><CtaBand /></main> }
+export const metadata: Metadata = {
+  title: "Tentang Kami | Palugada'inn",
+  description: "Kenali Palugada'inn, jasa konsultasi dan perantara di bidang keuangan retail di Jabodetabek.",
+  openGraph: {
+    title: "Tentang Kami | Palugada'inn",
+    description: "Mengenal Palugada'inn, visi, dan misi kami.",
+    type: 'website',
+    locale: 'id_ID',
+  },
+}
+
+export default async function AboutPage() {
+  const entry = await cms.getEntry('tentangKami', 'profil')
+  if (!entry) notFound()
+  const { paragrafPertama, paragrafKedua, visi, misi } = entry.data
+
+  return (
+    <main>
+      <section className="relative isolate overflow-hidden bg-secondary text-foreground">
+        <Image src="/tentang-kami-latar.png" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/75" />
+        <div className="section-wrap grid min-h-[34rem] items-center gap-10 py-20 md:grid-cols-[.9fr_1.4fr] md:gap-16 lg:py-28">
+          <div>
+            <h1 className="text-balance text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-primary sm:text-6xl lg:text-7xl"><span className="block italic">Tentang</span><span className="block">Palugada&apos;inn</span></h1>
+            <div aria-hidden="true" className="mt-5 h-2 w-32 bg-accent sm:w-48" />
+          </div>
+          <div className="flex max-w-3xl flex-col gap-5 text-base leading-8 text-foreground sm:text-lg">
+            <p>{paragrafPertama}</p>
+            <p>{paragrafKedua}</p>
+          </div>
+        </div>
+      </section>
+      <VisionMission vision={visi} missions={misi} />
+    </main>
+  )
+}

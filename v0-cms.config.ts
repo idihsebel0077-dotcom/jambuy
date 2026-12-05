@@ -3,6 +3,18 @@ import { defineCollection, defineConfig, fields } from 'v0-cms/config'
 
 export default defineConfig({
   collections: {
+    tentangKami: defineCollection({
+      label: 'Tentang Kami',
+      body: false,
+      titleField: 'judul',
+      schema: z.object({
+        judul: z.string().min(1),
+        paragrafPertama: fields.textarea(),
+        paragrafKedua: fields.textarea(),
+        visi: fields.textarea(),
+        misi: z.array(z.string().min(1)).min(1),
+      }),
+    }),
     produk: defineCollection({
       label: 'Produk Pembiayaan',
       body: false,
