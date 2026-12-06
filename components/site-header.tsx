@@ -23,7 +23,7 @@ export function SiteHeader() {
           </div>
         </nav>
       </div>
-      <div className="bg-primary text-primary-foreground">
+      <div className="bg-background text-foreground">
         <div className="section-wrap flex h-20 items-center justify-between gap-3">
           <Link href="/" aria-label="Palugada'inn - beranda" onClick={close} className="logo-crop"><Image src="/palugada-logo-new.svg" alt="Palugada'inn" width={250} height={250} priority /></Link>
           <nav aria-label="Navigasi utama" className="hidden items-center gap-6 text-sm font-bold md:flex lg:gap-9">
@@ -36,12 +36,12 @@ export function SiteHeader() {
           </nav>
           <div className="flex items-center gap-2">
             <a href={waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-3 py-2 text-sm font-extrabold text-accent-foreground sm:px-5"><MessageCircle size={18} /><span className="hidden sm:inline">Chat WhatsApp</span><span className="sm:hidden">Chat</span></a>
-            <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} className="flex size-11 items-center justify-center rounded-lg border border-primary-foreground/30 md:hidden">{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+            <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} className="flex size-11 items-center justify-center rounded-lg border border-foreground/30 md:hidden">{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
         </div>
         {menuOpen && <nav id="mobile-menu" aria-label="Menu seluler" className="section-wrap flex max-h-[calc(100dvh-11.25rem)] flex-col gap-1 overflow-y-auto pb-5 md:hidden">
-          <span className="px-3 pt-3 text-xs font-bold uppercase tracking-wider text-primary-foreground/70">Layanan</span>
-          {serviceNavigation.map(service => <Link key={service.slug} href={`/layanan/${service.slug}`} onClick={close} className="rounded-lg px-3 py-3 text-sm font-bold hover:bg-primary-foreground/10">{service.title}</Link>)}
+          <span className="px-3 pt-3 text-xs font-bold uppercase tracking-wider text-foreground/70">Layanan</span>
+          {serviceNavigation.map(service => <Link key={service.slug} href={`/layanan/${service.slug}`} onClick={close} className="rounded-lg px-3 py-3 text-sm font-bold hover:bg-foreground/10">{service.title}</Link>)}
           <Link href="/kemitraan" onClick={close} className="px-3 py-3 text-sm font-bold">Kemitraan</Link>
           <Link href="/faq" onClick={close} className="px-3 py-3 text-sm font-bold">FAQ</Link>
         </nav>}
