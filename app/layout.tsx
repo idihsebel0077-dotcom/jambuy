@@ -1,49 +1,10 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
-}
-
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
-    </html>
-  )
-}
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
+export const metadata: Metadata = { title: "Palugada'inn - Konsultasi Dana, Kredit & Gadai Jabodetabek", description: "Palugada'inn membantu Anda memahami pilihan dana, kredit, dan gadai di Jabodetabek.", openGraph: { title: "Palugada'inn - Konsultasi Dana, Kredit & Gadai Jabodetabek", description: 'Satu pintu untuk dana, kredit, dan gadai.', type: 'website', locale: 'id_ID' } }
+export const viewport: Viewport = { themeColor: '#253446', colorScheme: 'light' }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="id" className="bg-background"><body className={`${jakarta.variable} font-sans antialiased`}><SiteHeader />{children}<SiteFooter /></body></html> }
